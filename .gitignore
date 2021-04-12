@@ -1,0 +1,8 @@
+# My local ignores
+
+# backup and temp files
+*.bak
+
+# build files
+Output/
+images/Originals/

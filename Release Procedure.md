@@ -57,23 +57,26 @@
 
 10. Edit the sha256 file to remove extraneous comments.
 
-11. Commit all changes.
+11. Copy the setup file and sha256 file to ReleasedVersions.
 
-12. Tag the head of both the app repo and the wiki repo with the version number such as
+12. Commit all changes.
+
+13. Tag the head of both the app repo and the wiki repo with the version number such as
     "v1.1.0".
 
-13. Push changes including tags to github, for both the app and the wiki.
+14. Push changes including tags to github, for both the app and the wiki.
 
-14. Check that the documentation on github is rendered correctly.
+15. Check that the documentation on github is rendered correctly.
 
-15. Create a release at github
+16. Create a release at github
     -   If using noscript, disable no-script for your browser tab to get the uploads to work.
     -   On Releases page, draft a new release.
     -   Enter the version number (the tag name), such as "v1.1"
     -   Enter the title such as "GPXAnalyzer v1.1".
     -   Leave description blank.
     -   Add the setup exe file and the checksum file
-    -   Publish
+    -   Wait for the upload to complete.
+    -   Click Publish release
 
-16. Check that download link in the readme on GitHub works correctly.
+17. Check that download link in the readme on GitHub works correctly.
 

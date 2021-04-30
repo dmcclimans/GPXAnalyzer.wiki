@@ -1,15 +1,15 @@
 GPXAnalyzer Wiki
 ================
 
-2021-04-12
+2021-04-30
 
-GPXAnalyzer is a program to analzye and modify GPX files recorded by a smartphone or
-dedicated GPS device. It can calculate the Cummulative Elevation Gain (CEG) or Loss (CEL),
+GPXAnalyzer is a program to analyze and modify GPX files recorded by a smartphone or
+dedicated GPS device. It can calculate the Cumulative Elevation Gain (CEG) or Loss (CEL),
 apply smoothing filters to the elevation data, and replace the elevation data with
 elevations calculated from a Tempo Disc pressure sensor.
 
 *   [Merge Tempo Disc sensor data into GPX files](Merge-Tempo-Disc-sensor-data-into-GPX-files)
-    explains how to use GPXAnalyzer to turn pressure data from a Temp Disc sensor into
+    explains how to use GPXAnalyzer to turn pressure data from a Tempo Disc sensor into
     elevation data and merge that into a GPX file
 
 *   [GPS Elevation Data](GPS-Elevation-Data)

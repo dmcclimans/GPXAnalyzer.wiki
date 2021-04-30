@@ -1,7 +1,7 @@
 How to merge Tempo Disc sensor data into GPX Files
 ==================================================
 
-2021-04-06
+2021-04-30
 
 Blue Maestro (https://bluemaestro.com) makes sensors that report temperature, humidity,
 and/or pressure to your phone over bluetooth. They can report in real-time and also log
@@ -25,7 +25,7 @@ used in a similar manner.
 
 ## How to turn the Tempo Disc On and Off
 
-To turn the Temp Disc sensor on, press and release the purple button.
+To turn the Tempo Disc sensor on, press and release the purple button.
 You do not need to hold the button down, just press for a short time.
 If you look in through the vent holes the green LED will flash briefly.
 It will flash once if the device is turning on.
@@ -36,6 +36,8 @@ If the app is connected to the device it can prevent the device from turning off
 Then press and hold the purple button.
 Look through the vent holes and after about 6 seconds the green LED will flash.
 It will continue flashing until you release the button.
+If it only flashes once that means the device is connected to your phone or other device,
+and is not turning off.
 
 ![Tempo Disc side view](Images\TempoDiscSideView.png)
 
@@ -48,9 +50,13 @@ This reduces battery life to about 1 month.
 Therefore I normally turn the device on only when I am using it, and turn it off at other
 times.
 
-When you turn on the Tempo Disc sensor it reboots and may lose its configuration and all
-stored data.
-**You must check the sample rate after each turn-on, and set it if necessary.**
+When you turn on the Tempo Disc sensor it reboots. With older firmware versions it will lose
+its configuration and all stored data (log files). With newer firmware versions it will remember the
+configuration and log files, but the timestamps on the data before rebooting are
+lost, so when you download the logs they will have incorrect timestamps.
+
+**You must set the sample rate after each turn-on.** This will ensure that the sample rate
+is correct and will erase any old log files.
 
 
 ## Install the Tempo Plus 2 App
@@ -91,7 +97,7 @@ For Windows 10, you can download an installer program from
 ### Mac and Linux
 
 For Mac and Linux users, there is no pre-built installer.
-If you a reasonably recent version of Python installed are familiar with running python
+If you have a reasonably recent version of Python installed are familiar with running python
 programs, you can download the `GPXAnalyzer.py` and `GPXAnalyze.py` files from
 
         https://github.com/dmcclimans/GPXAnalyzer
@@ -106,13 +112,15 @@ The required packages are:
         PiSimpleGUI
         seaborn
         lxml
+        pytz
+        tzlocal
 
 
 ## Configure your Tempo Disc sensor
 
 The Tempo Disc sensor defaults to logging data once an hour. That might be useful if you
 are tracking changes to the weather, but we will need much more frequent sampling if we
-want to use the pressor data to measure elevation (altitude).
+want to use the pressure data to measure elevation (altitude).
 
 The specifications for the Tempo Disc sensor say the minimum sample period is once per
 minute. Even this is slower than we would like. In conversation with support people at
@@ -121,7 +129,7 @@ might not keep up with shorter sample intervals.
 
 In my own testing I found that 10 second intervals worked fine, but that 5 second
 intervals failed.
-At 5py seconds the device would appear to work, and would produced log files that had
+At 5 seconds the device would appear to work, and would produced log files that had
 time stamps with 5 second intervals, but by comparing with other devices it was clear that
 the actual sample interval was about 6 seconds.
 I settled on 10 second intervals as the fastest reliable sample interval.
@@ -131,16 +139,21 @@ My testing shows that the battery lasts about 1 month of continuous logging when
 second intervals.
 To get longer battery life you can turn the device off when you are not using it.
 
-When you turn the device off, however, the Tempo Disc may reset the sample interval back
-to 1 hour.
-**You must check the sample rate after each turn-on, and set it if necessary.**
+When you turn the device off and back on, the Tempo Disc will reboot when you turn.
+With older firmware versions it will lose its configuration and all stored data (log files).
+With newer firmware versions it will remember the configuration and log files), but the
+timestamps on the data before rebooting are lost, so when you download the logs they will
+have incorrect timestamps.
 
-To configure the sample interval:
+To avoid problems, **you must set the sample rate after each turn-on.**
+This will ensure that the sample rate is correct and will erase any old log files.
+
+To set the sample interval:
 *   Run the Tempo Plus 2 app.
 *   Tap the device to get to the device download screen.
 *   Tap the "Edit" button next to "Device settings".
 *   Tap the "Edit" button next to "Logging interval".
-*   Enter the desired sample interval and tap OK.
+*   Enter the desired sample interval (10) and tap OK.
 *   Wait for the app to acknowledge the change.
 
 
@@ -149,7 +162,7 @@ To configure the sample interval:
 The next step is to take a hike, go for a bike ride, or do whatever you want to do while
 you collect Tempo Disc and GPS data.
 
-*   Turn on your Temp Disc device.
+*   Turn on your Tempo Disc device.
 *   Use the Tempo Plus 2 app on your phone to configure the Tempo Disc device for 10 second
     sampling.
 *   Turn on your GPS device.
@@ -164,21 +177,21 @@ When you have finished your activity, you need to upload the date from your GPS 
 your Tempo Disc device to your computer.
 
 You should do this soon after finishing your activity. The Tempo Disc stores 6000 data
-points before it starte overwriting old data. If you have set your semple interval to 10
+points before it starts overwriting old data. If you have set your sample interval to 10
 seconds, this represents hours and 20 minutes. You need to at least up load this data from
 the device to your phone before that time elapses.
 
 1.  Upload the Tempo Disc data from the device to your phone.
 
-    a.  Run the Temp Plus 2 app.
+    a.  Run the Tempo Plus 2 app.
     b.  Click on the device
     c.  Click the Download button
     d.  Wait for the download to complete
 
 2.  Transfer the Tempo Disc data from your phone to your computer
 
-    The procedure for this will vary somewhat depending on your phone, but for my phone
-    running Android 10 it looks like this:
+    The procedure for this will vary depending on your phone, but for my phone running
+    Android 10 it looks like this:
 
     a.  Connect your phone to your computer using a USB cable.
     b.  Change the USBPreferences on your phone to allow File Transfer
@@ -186,7 +199,7 @@ the device to your phone before that time elapses.
 
                 <phone>/Internal shared storage/Android/data/com.bluemaestro.tempo_plus_2/files
 
-    d.  Copy the data file from your phone to your conputer. The file will be named
+    d.  Copy the data file from your phone to your computer. The file will be named
         something like:
 
                 DB43763D_1613780623307_log.csv

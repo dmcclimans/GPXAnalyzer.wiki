@@ -1,7 +1,7 @@
 GPS Elevation Data
 ==================
 
-2021-04-09
+2021-04-30
 
 ## Contents
 
@@ -90,7 +90,7 @@ out most of the errors of the GPS elevation data.
 Many dedicated GPS units use barometers to measure elevation, and use the GPS
 to perform auto-calibration along the way. However, the manufacturers generally do not
 provide information on how often calibration is performed or exactly how it is calculated.
-Usually calibration is performed at the beginning of a track, but when it and how it is
+Usually calibration is performed at the beginning of a track, but when and how it is
 adjusted after that is unknown. If you do a hike where you return to your starting point,
 you will often find that the ending elevation differs from the starting elevation,
 sometimes by several hundred feet.
@@ -256,12 +256,13 @@ and is not re-calibrated during the hike. Garmin units are reputed to recalibrat
 occasionally, but this is a short hike (about 1:20) and we don't see any evidence of
 recalibration.
 
-There is a short rise in the Garmin data at the beginning of the hike which is probably a
+There is a short rise in the Garmin data (orange) at the beginning of the hike which is probably a
 start-up error. This may be the source of the offset between the Garmin data and
 Orux/Tempo Disc data. The Garmin data also drifts higher over the track, so the end of the
 hike is about 27 feet higher than the start. Of course the Garmin is hampered by the fact
 that it is reporting data in real time; it cannot go back and "fix up" data earlier in the
-track. GPXAnalyzer has the advantage that it can analyze all of the data for calibration.
+track. GPXAnalyzer has the advantage that it can analyze and adjust all of the data for
+calibration.
 
 ### Calibration for short GPX files
 
@@ -313,19 +314,19 @@ One of the more troublesome elements of GPS elevation data is calculating Cumula
 Elevation Gain (CEG) and Cumulative Elevation Loss (CEL). CEG refers to the sum of the
 gain in elevation over a track segment. Elevation losses are not counted in this measure.
 
-CEG is used by for hikers, bikers, runners, and others to estimate how difficult a trip
+CEG is used by hikers, bikers, runners, and others to estimate how difficult a trip
 will be. A four mile hike over level ground is very different from a four mile hike that
 climbs 3,000 feet. For example, one rule of thumb, called Naismith's rule, estimates the
 length of the hike by allowing 1 hour for every 3 miles forward, plus an additional hour
 for every 2,000 feet of elevation gain.
 
-The difficulty is not in the calculation ifself, but in the fact that the elevation data
+The difficulty is not in the calculation itself, but in the fact that the elevation data
 is never 100% accurate. If there is any noise in the elevation data that causes the
 reported elevation to bounce up and down, all the "up" measurements will be included in
 the CEG.
 
 For example, consider this hike which consisted of a steady climb to a peak, then turning
-around and descending to the starting location.,
+around and descending to the starting location.
 
 ![GPS vs Calibration C](Images/GPSvsCalibrationC.png)
 
@@ -357,12 +358,12 @@ Other programs and GPS devices may apply smoothing filters or elevation threshol
 well. Unfortunately they rarely tell you how they are "correcting" your data. For example,
 Garmin's Basecamp program calculates CEG and CEL (which they call Ascent and Descent).
 From the values given it's clear that they must be doing some sort of filtering and/or
-thresholding, but they don't document how the arrive at their numbers, and I have been
+thresholding, but they don't document how they arrive at their numbers, and I have been
 unable to duplicate their values.
 
 ### Smooth the elevation data
 
-GPXAnalyzer can apply a smoothing filter to the elevation data. You can select from 6 different
+GPXAnalyzer can apply a smoothing filter to the elevation data. You can select from 5 different
 filtering options via a pull-down (or command line options).
 
 *   0 None

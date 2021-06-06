@@ -1,7 +1,18 @@
-How to merge Tempo Disc sensor data into GPX Files
-==================================================
+2021-06-06
 
-2021-04-30
+## Contents
+*   [Tempo Disc Devices](#tempo-disc-devices)
+*   [How to turn the Tempo Disc On and Off](#how-to-turn-the-tempo-disc-on-and-off)
+*   [Install the Tempo Plus 2 App](#install-the-tempo-plus-2-app)
+*   [Using the Tempo Disc with OruxMaps](#using-the-tempo-disc-with-oruxmaps)
+*   [Using the Tempo Disc with GPXAnalyzer](#using-the-tempo-disc-with-gpxanalyzer)
+*   [Install GPXAnalyzer](#install-gpxanalyzer)
+*   [Configure your Tempo Disc sensor](#configure-your-tempo-disc-sensor)
+*   [Collect Tempo Disc and GPS data](#collect-tempo-disc-and-gps-data)
+*   [Upload data to your computer](#upload-data-to-your-computer)
+*   [Merge the Tempo Disc data into the GPX file](#merge-the-tempo-disc-data-into-the-gpx-file)
+
+## Tempo Disc Devices
 
 Blue Maestro (https://bluemaestro.com) makes sensors that report temperature, humidity,
 and/or pressure to your phone over bluetooth. They can report in real-time and also log
@@ -13,15 +24,6 @@ used to improve the elevation data in your GPX file.
 
 The Blue Maestro Pebble sensor also includes a pressure sensor and should be able to be
 used in a similar manner.
-
-## Contents
-*   [How to turn the Tempo Disc On and Off](#how-to-turn-the-tempo-disc-on-and-off)
-*   [Install the Tempo Plus 2 App](#install-the-tempo-plus-2-app)
-*   [Install GPXAnalyzer](#install-gpxanalyzer)
-*   [Configure your Tempo Disc sensor](#configure-your-tempo-disc-sensor)
-*   [Collect Tempo Disc and GPS data](#collect-tempo-disc-and-gps-data)
-*   [Upload data to your computer](#upload-data-to-your-computer)
-*   [Merge the Tempo Disc data into the GPX file](#merge-the-tempo-disc-data-into-the-gpx-file)
 
 ## How to turn the Tempo Disc On and Off
 
@@ -45,7 +47,8 @@ Tempo Disc side view showing vent holes
 
 In most applications people leave the Tempo Disc turned on more or less all the time.
 The expected battery lifetime is about 1 year.
-However in our case we will be shortening the sample rate to once every 10 seconds.
+However if you are using the Tempo Disc to create log files that will be merged with the
+GPX file using GPXAnzalzyer, we will be shortening the sample rate to once every 10 seconds.
 This reduces battery life to about 1 month.
 Therefore I normally turn the device on only when I am using it, and turn it off at other
 times.
@@ -56,7 +59,8 @@ configuration and log files, but the timestamps on the data before rebooting are
 lost, so when you download the logs they will have incorrect timestamps.
 
 **You must set the sample rate after each turn-on.** This will ensure that the sample rate
-is correct and will erase any old log files.
+is correct and will erase any old log files on the device (though it will not erase log
+files on your phone).
 
 
 ## Install the Tempo Plus 2 App
@@ -84,6 +88,47 @@ the device&mdash;the Tempo Disc broadcasts the data over bluetooth, and pairing 
 necessary.
 
 
+## Using the Tempo Disc with OruxMaps
+
+If you are using an Android phone, you can connect your Tempo Disc sensor directly to
+OruxMaps. OruxMaps is a mapping application for Android available in the Google Play
+store.
+
+1.  Make sure you have the latest version (version 8.1.8 or later) installed.
+
+2.  In Global settings, click Sensors > Tempo Disc Sensor > Tempo Disc Sensor Device Mac.
+
+    This will list all bluetooth devices it sees. Select your TD device based on its
+    serial number.
+
+3.  In Global settings, click Sensors > GPS.
+
+    Then check Barometer for elevation and Barometer autocalibration.
+
+    Set the Barometer autocalibration method to GPS
+
+4.  Click the tracks icon (squigly line icon in top navigation drawer).
+    Then click Sensors > Start Tempo Disc BT.
+
+Orux maps should now use the Tempo Disc sensor for elevation.
+
+You can configure the Dashboard and Trip Computer controls to show temperature, relative
+humidity, barometric pressure, and/or barometric altitude. Use the "BT" (bluetooth)
+versions of the controls (such as "Temperature BT") to see the values from the Tempo Disc
+sensor.
+
+
+## Using the Tempo Disc with GPXAnalyzer
+
+If you are not using OruxMaps, or you want a more accurate calibration algorithm, you can
+use the GPXAnalyzer program to merge barometer and temperature data collected by the Tempo
+Disc sensor into your GPX file. You can use a stand-alone GPS device to collect the
+location data and create a GPX file, or you can use any GPS application running on your
+phone.
+
+The remainder of this document describes how to do this.
+
+
 ## Install GPXAnalyzer
 
 Install the GPXAnalyzer program on your computer.
@@ -109,7 +154,7 @@ and run the `GPXAnalyzer.py` script. You will need to install several "packages"
 The required packages are:
 
         gpxpy
-        PiSimpleGUI
+        PySimpleGUI
         seaborn
         lxml
         pytz
@@ -166,7 +211,7 @@ you collect Tempo Disc and GPS data.
 *   Use the Tempo Plus 2 app on your phone to configure the Tempo Disc device for 10 second
     sampling.
 *   Turn on your GPS device.
-    This can be an app on your phone (I currently use Orux Maps on Android), or a separate
+    This can be an app on your phone (I use Orux Maps on Android), or a separate
     GPS device.
 *   Go for a hike! (or bike ride, or whatever).
 
@@ -178,40 +223,40 @@ your Tempo Disc device to your computer.
 
 You should do this soon after finishing your activity. The Tempo Disc stores 6000 data
 points before it starts overwriting old data. If you have set your sample interval to 10
-seconds, this represents hours and 20 minutes. You need to at least up load this data from
-the device to your phone before that time elapses.
+seconds, this represents 500 minutes, or 8 hours and 20 minutes. You need to upload the
+data from the device to your phone before that time elapses.
 
 1.  Upload the Tempo Disc data from the device to your phone.
 
-    a.  Run the Tempo Plus 2 app.
-    b.  Click on the device
-    c.  Click the Download button
-    d.  Wait for the download to complete
+    *  Run the Tempo Plus 2 app
+    *   Click on the device
+    *   Click the Download button
+    *   Wait for the download to complete
 
 2.  Transfer the Tempo Disc data from your phone to your computer
 
     The procedure for this will vary depending on your phone, but for my phone running
-    Android 10 it looks like this:
+    Android 11 it looks like this:
 
-    a.  Connect your phone to your computer using a USB cable.
-    b.  Change the USBPreferences on your phone to allow File Transfer
-    c.  On your computer navigate to
+    *   Connect your phone to your computer using a USB cable.
+    *   Change the USBPreferences on your phone to allow File Transfer
+    *   On your computer navigate to
 
                 <phone>/Internal shared storage/Android/data/com.bluemaestro.tempo_plus_2/files
 
-    d.  Copy the data file from your phone to your computer. The file will be named
+    *   Copy the data file from your phone to your computer. The file will be named
         something like:
 
                 DB43763D_1613780623307_log.csv
 
 3.  Transfer the GPX file from your device to your computer.
 
-    The procedure for this will vary quite a bit depending on what type of device you are using.
+    The procedure for this will vary depending on what type of device you are using.
 
-    a.  You may need to "save" or "export" your track to save it as a GPX file. Or, this
+    *   You may need to "save" or "export" your track to save it as a GPX file. Or, this
         step may happen automatically depending on your device and how you have it configured.
-    b.  Connect your device to your computer.
-    c.  On your computer navigate to the gpx file and copy it to your computer.
+    *   Connect your device to your computer.
+    *   On your computer navigate to the gpx file and copy it to your computer.
 
 ##  Merge the Tempo Disc data into the GPX file
 

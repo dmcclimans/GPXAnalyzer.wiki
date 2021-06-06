@@ -1,4 +1,4 @@
-2021-04-30
+2021-06-06
 
 1.  Update to the latest tools
     -   Python
@@ -52,7 +52,9 @@
     -   If needed, update the text.
     -   Update the version and date
 
-6.  Build an exe file, from the command line, first make sure you have activated the
+6.  Update the wiki documentation as needed.
+
+7.  Build an exe file, from the command line, first make sure you have activated the
     virtual environment, and then run MakeExe
 
             venv\Scripts\activate.bat
@@ -63,13 +65,11 @@
     (for example, Windows 10 64-bit).
     To build for 32-bit or for a different OS, you must run that OS and build it there.
 
-7.  Run Inno setup Script compiler and compile GPXAnalyzer.iss.
+8.  Run Inno setup Script compiler and compile GPXAnalyzer.iss.
     This will create dist\GPXAnalyzer_setup_x_y_z.exe
     This will take 1-2 minutes.
 
-8.  Update the wiki documentation as needed.
-
-8.  Use fsum to create a .sha256 file with same name as the binary file.
+9.  Use fsum to create a .sha256 file with same name as the binary file.
 
             fsum -sha256 GPXAnalyzer_setup_x_y_z.exe >GPXAnalyzer_setup_x_y_z.sha256
 

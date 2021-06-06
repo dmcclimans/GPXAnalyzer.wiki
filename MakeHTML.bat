@@ -1,8 +1,9 @@
+copy /Y Images\*.* Output\Images\
 pandoc --standalone -f gfm -M document-css=false^
  --include-in-header %AppData%\Pandoc\PandocSansSerif.css^
- --metadata title="Merge Tempo Disc sensor data into GPX files"^
- -o "Output\Merge Tempo Disc sensor data into GPX files.html"^
- "Merge Tempo Disc sensor data into GPX files.md"
+ --metadata title="How to merge Tempo Disc sensor data into GPX files"^
+ -o "Output\How to merge Tempo Disc sensor data into GPX files.html"^
+ "How to merge Tempo Disc sensor data into GPX files.md"
 pandoc --standalone -f gfm -M document-css=false^
  --include-in-header %AppData%\Pandoc\PandocSansSerif.css^
  --metadata title="GPS Elevation Data"^
@@ -11,6 +12,6 @@ pandoc --standalone -f gfm -M document-css=false^
 pandoc --standalone -f gfm -M document-css=false^
  --include-in-header %AppData%\Pandoc\PandocSansSerif.css^
  --metadata title="Release Procedure"^
- -o "Output\ReleaseProcedure.html"^
- "ReleaseProcedure.md"
+ -o "Output\Release Procedure.html"^
+ "Release Procedure.md"
 @pause

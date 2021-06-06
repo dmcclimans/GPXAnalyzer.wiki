@@ -1,7 +1,4 @@
-GPS Elevation Data
-==================
-
-2021-04-30
+2021-06-06
 
 ## Contents
 
@@ -10,6 +7,7 @@ GPS Elevation Data
     *   [Barometric elevation data](#barometric-elevation-data)
     *   [DEM data](#dem-data)
 *   [Using GPXAnalyzer to merge pressure sensor data with GPS data](#using-gpxanalyzer-to-merge-pressure-sensor-data-with-gps-data)
+*   [Using OruxMaps to calculate elevation from pressure sensor data](#using-oruxmaps-to-calculate-elevation-from-pressure-sensor-data)
 *   [Calibrating elevation data](#calibrating-elevation-data)
     *   [0 None (No calibration)](#0-none-no-calibration)
     *   [A Average over minutes 5 to 10](#a-average-over-minutes-5-to-10)
@@ -77,9 +75,9 @@ Disc device) during a 48 hour period at a fixed location. There
 were no "fronts" or other large weather changes during the two days.
 
 The pressure changes
-about 7 hPa during this time. You can see the diurnal and semi-diurnal changes, as well as
-a change from one day to the next. If you convert these pressures to elevations, the
-apparent elevation changes by over 220 feet during this period.
+about 7 hPa (millibars) during this time. You can see the diurnal and semi-diurnal
+changes, as well as a change from one day to the next. If you convert these pressures to
+elevations, the apparent elevation changes by over 220 feet during this period.
 
 ![Pressure over 48 hours](Images/Pressure48Hour.png)
 
@@ -158,6 +156,32 @@ For each track point in the GPX file, GPX analyzer will find the timestamp of th
 and look that up in the pressure data. It will find the pressure readings before and after
 the track point and interpolate between the two based on the timestamp of the track point
 and the timestamps of the before and after pressure data.
+
+## Using OruxMaps to calculate elevation from pressure sensor data
+
+If your GPS device does not have a barometer, you can use a Tempo Disc device to collect
+pressure data and convert it to elevation using OruxMaps, which is a mapping application
+for Android phones.
+
+The latest version of OruxMaps from the Google Play Store (version 8.1.8 or later)
+includes support for the Tempo Disc 4 in 1 Sensor. When you connect OruxMaps with your
+sensor, OruxMaps will use the barometric pressure from the sensor to determine the
+elevation.
+
+OruxMaps will calibrate the sensor elevation using the GPS elevation. It does this at the
+start of recording a track, and apparently also during the track. The frequency of this
+calibration, and the exact algorithm used, are unknown.
+
+OruxMaps will also merge the temperature data from the Tempo Disc sensor into the GPX
+file.
+
+This technique is more convenient than using GPXAnalyzer, because the barometric and
+temperature data is automatically handled by the mapping application (OruxMaps). There is
+no need for a separate step on your PC to correct the elevation data. However, the
+calibration in OruxMaps does not appear to be as accurate as GPXAnalyzer. OruxMaps
+calibrates in real time, so it only affects data points in the future. GPXAnalyzer has
+the advantage of having all the data available simultaneously, so it can calibrate over
+the entire track.
 
 ## Calibrating elevation data
 

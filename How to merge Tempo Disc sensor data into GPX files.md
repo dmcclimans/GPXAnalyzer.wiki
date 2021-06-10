@@ -1,4 +1,4 @@
-2021-06-06
+2021-06-09
 
 ## Contents
 *   [Tempo Disc Devices](#tempo-disc-devices)
@@ -223,7 +223,7 @@ your Tempo Disc device to your computer.
 
 You should do this soon after finishing your activity. The Tempo Disc stores 6000 data
 points before it starts overwriting old data. If you have set your sample interval to 10
-seconds, this represents 500 minutes, or 8 hours and 20 minutes. You need to upload the
+seconds, this represents 1000 minutes, or 16 hours and 40 minutes. You need to upload the
 data from the device to your phone before that time elapses.
 
 1.  Upload the Tempo Disc data from the device to your phone.
